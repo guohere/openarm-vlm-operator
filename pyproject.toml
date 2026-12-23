@@ -13,6 +13,7 @@ dependencies = [
     "mink>=1.0",
     "daqp",
     "numpy",
+    "scipy",
     "pyyaml",
     "pillow",
     "imageio[ffmpeg]",
@@ -20,6 +21,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest"]
+neural = ["torch>=2.4", "torchvision", "transformers>=4.56"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

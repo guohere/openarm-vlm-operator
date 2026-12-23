@@ -17,6 +17,7 @@ from .camera_geometry import (
     make_T,
     transform,
 )
+from .depth_noise import DepthNoise
 
 REPO = Path(__file__).resolve().parents[3]
 SCENE_XML = REPO / "assets/scenes/tabletop_openarm_v1.xml"
@@ -139,6 +140,8 @@ class OpenArmScene:
             g for g in range(m.ngeom) if m.body_rootid[m.geom_bodyid[g]] == base
         }
         self._renderers: dict[tuple[int, int], mujoco.Renderer] = {}
+        self.depth_noise: DepthNoise | None = None  # None: exact depth
+        self.noise_rng = np.random.default_rng(0)
         self.table_contact_steps = 0
         self.self_contact_steps = 0
         mujoco.mj_forward(m, self.data)
@@ -217,11 +220,14 @@ class OpenArmScene:
         depth = r.render().copy()
         r.disable_depth_rendering()
         cam_id = self.model.camera(CAMERAS[camera]).id
+        K = Intrinsics.from_fovy(self.model.cam_fovy[cam_id], width, height)
+        if self.depth_noise:
+            depth = self.depth_noise.apply(depth, K.fx, self.noise_rng)
         return CameraFrame(
             name=camera,
             rgb=rgb,
             depth=depth,
-            K=Intrinsics.from_fovy(self.model.cam_fovy[cam_id], width, height),
+            K=K,
             T_base_cv=self.T_base_world @ camera_pose_world(self.data, cam_id),
         )
 
