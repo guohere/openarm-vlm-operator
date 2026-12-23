@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Tabletop workcell. The arm is attached at load time by openarm_op.env.openarm_scene
+  (mujoco.MjSpec) so the upstream OpenArm V1 MJCF is used unmodified.
+
+  World frame: floor at z = 0, TABLE TOP AT z = 0.40.
+-->
+<mujoco model="tabletop_openarm_v1">
+  <compiler angle="radian"/>
+  <!-- Same solver settings as OpenArm's v1/components/common.xml. -->
+  <option timestep="0.001" integrator="implicitfast" cone="elliptic" impratio="10" noslip_iterations="3"/>
+  <statistic center="0 0 0.5" extent="1.2"/>
+
+  <visual>
+    <global offwidth="1280" offheight="960"/>
+    <map znear="0.01" zfar="10"/>
+    <quality shadowsize="2048"/>
+    <headlight ambient="0.35 0.35 0.35" diffuse="0.35 0.35 0.35" specular="0 0 0"/>
+  </visual>
+
+  <asset>
+    <texture name="sky" type="skybox" builtin="gradient" rgb1="0.85 0.89 0.93" rgb2="0.6 0.67 0.74" width="256" height="256"/>
+    <material name="floor" rgba="0.55 0.57 0.6 1"/>
+    <material name="wood" rgba="0.60 0.50 0.40 1"/>
+    <material name="steel" rgba="0.35 0.37 0.4 1"/>
+  </asset>
+
+  <default>
+    <default class="block">
+      <geom type="box" condim="4" friction="1 0.01 0.001" solref="0.005 1" group="1"/>
+    </default>
+    <default class="fixture">
+      <geom type="box" condim="3" friction="0.8 0.01 0.001" solref="0.005 1" group="1"/>
+    </default>
+  </default>
+
+  <worldbody>
+    <light pos="0.4 0.9 2.2" dir="-0.2 -0.45 -1" diffuse="0.6 0.6 0.6" castshadow="true"/>
+    <light pos="-0.4 -0.9 2.0" dir="0.2 0.45 -1" diffuse="0.25 0.25 0.25" castshadow="false"/>
+    <geom name="floor" type="plane" size="2 2 0.05" material="floor"/>
+
+    <body name="table" pos="0 0 0.38">
+      <geom name="table_top" class="fixture" size="0.22 0.36 0.02" material="wood"/>
+      <geom name="table_leg_1" class="fixture" size="0.02 0.02 0.18" pos=" 0.19  0.33 -0.2" material="steel"/>
+      <geom name="table_leg_2" class="fixture" size="0.02 0.02 0.18" pos=" 0.19 -0.33 -0.2" material="steel"/>
+      <geom name="table_leg_3" class="fixture" size="0.02 0.02 0.18" pos="-0.19  0.33 -0.2" material="steel"/>
+      <geom name="table_leg_4" class="fixture" size="0.02 0.02 0.18" pos="-0.19 -0.33 -0.2" material="steel"/>
+      <site name="table_surface" pos="0 0 0.02" size="0.004" group="4"/>
+    </body>
+
+    <!-- Trays: 12 x 12 cm, 4 mm floor, 10 mm rim. Left = robot's left (+y). -->
+    <body name="blue_tray" pos="-0.03 0.19 0.40">
+      <geom class="fixture" size="0.060 0.060 0.002" pos="0 0 0.002" rgba="0.12 0.32 0.78 1"/>
+      <geom class="fixture" size="0.060 0.003 0.005" pos="0  0.057 0.005" rgba="0.08 0.24 0.62 1"/>
+      <geom class="fixture" size="0.060 0.003 0.005" pos="0 -0.057 0.005" rgba="0.08 0.24 0.62 1"/>
+      <geom class="fixture" size="0.003 0.054 0.005" pos=" 0.057 0 0.005" rgba="0.08 0.24 0.62 1"/>
+      <geom class="fixture" size="0.003 0.054 0.005" pos="-0.057 0 0.005" rgba="0.08 0.24 0.62 1"/>
+    </body>
+    <body name="white_tray" pos="-0.03 -0.19 0.40">
+      <geom class="fixture" size="0.060 0.060 0.002" pos="0 0 0.002" rgba="0.93 0.93 0.93 1"/>
+      <geom class="fixture" size="0.060 0.003 0.005" pos="0  0.057 0.005" rgba="0.8 0.8 0.8 1"/>
+      <geom class="fixture" size="0.060 0.003 0.005" pos="0 -0.057 0.005" rgba="0.8 0.8 0.8 1"/>
+      <geom class="fixture" size="0.003 0.054 0.005" pos=" 0.057 0 0.005" rgba="0.8 0.8 0.8 1"/>
+      <geom class="fixture" size="0.003 0.054 0.005" pos="-0.057 0 0.005" rgba="0.8 0.8 0.8 1"/>
+    </body>
+
+    <!-- Movable objects start parked on the floor, out of view. OpenArmScene.place_object
+         puts the ones an episode needs on the table. 45 mm cubes, 35 mm small block. -->
+    <body name="red_cube_1" pos="-1.2 -0.6 0.0225">
+      <freejoint name="red_cube_1"/>
+      <geom name="red_cube_1" class="block" size="0.0225 0.0225 0.0225" mass="0.06" rgba="0.82 0.12 0.10 1"/>
+    </body>
+    <body name="red_cube_2" pos="-1.2 -0.4 0.0225">
+      <freejoint name="red_cube_2"/>
+      <geom name="red_cube_2" class="block" size="0.0225 0.0225 0.0225" mass="0.06" rgba="0.82 0.12 0.10 1"/>
+    </body>
+    <body name="green_cube" pos="-1.2 -0.2 0.0225">
+      <freejoint name="green_cube"/>
+      <geom name="green_cube" class="block" size="0.0225 0.0225 0.0225" mass="0.06" rgba="0.12 0.62 0.22 1"/>
+    </body>
+    <body name="yellow_cube" pos="-1.2 0.0 0.0225">
+      <freejoint name="yellow_cube"/>
+      <geom name="yellow_cube" class="block" size="0.0225 0.0225 0.0225" mass="0.06" rgba="0.95 0.78 0.08 1"/>
+    </body>
+    <body name="blue_block" pos="-1.2 0.2 0.0175">
+      <freejoint name="blue_block"/>
+      <geom name="blue_block" class="block" size="0.0175 0.0175 0.0175" mass="0.03" rgba="0.10 0.30 0.85 1"/>
+    </body>
+    <body name="tall_box" pos="-1.2 0.4 0.065">
+      <freejoint name="tall_box"/>
+      <geom name="tall_box" class="block" size="0.025 0.030 0.065" mass="0.12" rgba="0.55 0.38 0.24 1"/>
+    </body>
+
+    <!-- Fixed overview camera above the arm, looking forward and down: image left = robot left. -->
+    <camera name="head_cam" pos="-0.28 0 1.17" fovy="50" xyaxes="0 -1 0 0.93 0 0.367"/>
+    <!-- For videos only. Never given to the operator. -->
+    <camera name="side_cam" pos="0.75 0.85 1.05" fovy="42" xyaxes="-0.72 0.69 0 -0.32 -0.33 0.89"/>
+  </worldbody>
+</mujoco>

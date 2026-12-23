@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openarm-vlm-operator"
+version = "0.1.0"
+description = "Zero-shot VLM operator with differential-IK control for OpenArm V1 in MuJoCo"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "mujoco>=3.8.1",
+    "mink>=1.0",
+    "daqp",
+    "numpy",
+    "pyyaml",
+    "pillow",
+    "imageio[ffmpeg]",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
