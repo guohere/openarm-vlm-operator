@@ -1,0 +1,25 @@
+# The 3 x 3 benchmark. Frozen before the first run on the held-out seeds.
+#
+# Seeds 0-9 were used to develop perception (Milestone 2), seeds 200-209 to develop the
+# prompts and the agent loop. Neither may be used here.
+seeds: [100, 101, 102, 103, 104, 105, 106, 107, 108, 109]
+dev_seeds: [200, 201, 202, 203, 204, 205, 206, 207, 208, 209]
+
+tasks: [counterfactual_sort, two_stage_stack, occluded_retrieval]
+
+conditions:
+  open_loop:                    # sees head_cam once, queues the whole plan, runs it blind
+    closed_loop: false
+    cameras: [head]
+    spatial_rerank: false
+  closed_loop_head:             # result and new head_cam image after every action
+    closed_loop: true
+    cameras: [head]
+    spatial_rerank: false
+  closed_loop_dual_cam:         # adds wrist_cam and the spatial reranker
+    closed_loop: true
+    cameras: [head, wrist]
+    spatial_rerank: true
+
+max_calls: 20                   # tool calls per episode
+depth_noise: true               # RealSense-like noise from env/depth_noise.py

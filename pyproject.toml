@@ -16,6 +16,7 @@ dependencies = [
     "scipy",
     "pyyaml",
     "pillow",
+    "pydantic>=2",
     "imageio[ffmpeg]",
 ]
 

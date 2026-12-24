@@ -185,6 +185,12 @@ class OpenArmScene:
         self.data.qvel[self.model.joint(name).dofadr[0] :][:6] = 0
         mujoco.mj_forward(self.model, self.data)
 
+    def show_state(self, qpos: np.ndarray) -> None:
+        """Set a recorded state, to render it."""
+        self.data.qpos[:] = qpos
+        self.data.qvel[:] = 0
+        mujoco.mj_forward(self.model, self.data)
+
     # ---- robot state (proprioception) ------------------------------------------
 
     @property
@@ -249,10 +255,19 @@ class OpenArmScene:
 
     def gt_mask(self, name: str, camera: str, width=None, height=None) -> np.ndarray:
         """Boolean image of the pixels that show this object."""
+        return self._geom_mask([self.model.geom(name).id], camera, width, height)
+
+    def gt_body_mask(self, name: str, camera: str) -> np.ndarray:
+        """The same for a body made of several geoms, such as a tray."""
+        body = self.model.body(name)
+        first = body.geomadr[0]
+        return self._geom_mask(range(first, first + body.geomnum[0]), camera)
+
+    def _geom_mask(self, geoms, camera: str, width=None, height=None) -> np.ndarray:
         r = self._renderer(*self._size(width, height))
         r.enable_segmentation_rendering()
         r.update_scene(self.data, CAMERAS[camera])
         seg = r.render()
         r.disable_segmentation_rendering()
         is_geom = seg[..., 1] == int(mujoco.mjtObj.mjOBJ_GEOM)
-        return is_geom & (seg[..., 0] == self.model.geom(name).id)
+        return is_geom & np.isin(seg[..., 0], list(geoms))
