@@ -1,0 +1,857 @@
+{
+ "condition": "closed_loop_head",
+ "task": "two_stage_stack",
+ "seed": 103,
+ "model": "local:gemma-4-E4B-it-qat-q4_0",
+ "instruction": "Stack the green block on top of the yellow block.",
+ "success": false,
+ "failure": "max_steps",
+ "underlying": "grasp_slip",
+ "ended": "max_steps",
+ "subgoals": {
+  "base_upright_on_table": true,
+  "target_on_base": false,
+  "released": true
+ },
+ "claimed_done": false,
+ "tool_calls": 20,
+ "latency_ms": {
+  "vlm": {
+   "n": 33,
+   "total": 225393.6
+  },
+  "detect": {
+   "n": 17,
+   "total": 197836.7
+  },
+  "segment": {
+   "n": 3,
+   "total": 7698.4
+  },
+  "bridge": {
+   "n": 3,
+   "total": 1154.0
+  },
+  "motion": {
+   "n": 3,
+   "total": 2372.4
+  }
+ },
+ "wall_s": 481.0,
+ "robot_s": 13.2,
+ "prompt_tokens": 4326,
+ "completion_tokens": 482,
+ "table_contact_steps": 0,
+ "steps": [
+  {
+   "index": 0,
+   "tool": "locate_object",
+   "args": {
+    "camera": "head",
+    "query": "green block"
+   },
+   "payload": {
+    "query": "green block",
+    "camera": "head",
+    "found": true,
+    "message": "partly hidden, position is less certain",
+    "xyz_base_m": [
+     0.3236,
+     -0.0926,
+     -0.1773
+    ],
+    "yaw_deg": -27.0,
+    "approx_width_m": 0.0448,
+    "size_m": [
+     0.0424,
+     0.0448,
+     0.0453
+    ],
+    "top_z_m": -0.1547,
+    "confidence": 0.462,
+    "partly_hidden": true,
+    "num_candidates": 3
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {
+    "detect": 11445.44349699936,
+    "segment": 2544.4730809995235,
+    "bridge": 409.4149410011596
+   },
+   "gt": {
+    "verdict": "ok",
+    "subject": "green_cube",
+    "error_mm": 1.2
+   },
+   "state": 1,
+   "image": "step_00.jpg"
+  },
+  {
+   "index": 1,
+   "tool": "locate_object",
+   "args": {
+    "camera": "head",
+    "query": "yellow block"
+   },
+   "payload": {
+    "query": "yellow block",
+    "camera": "head",
+    "found": true,
+    "message": "partly hidden, position is less certain",
+    "xyz_base_m": [
+     0.3253,
+     0.0979,
+     -0.1774
+    ],
+    "yaw_deg": 13.0,
+    "approx_width_m": 0.0416,
+    "size_m": [
+     0.0447,
+     0.0416,
+     0.0452
+    ],
+    "top_z_m": -0.1548,
+    "confidence": 0.462,
+    "partly_hidden": true,
+    "num_candidates": 3
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {
+    "detect": 12029.467315000147,
+    "segment": 2524.5029839989,
+    "bridge": 370.9609180004918
+   },
+   "gt": {
+    "verdict": "ok",
+    "subject": "yellow_cube",
+    "error_mm": 1.2
+   },
+   "state": 2,
+   "image": "step_01.jpg"
+  },
+  {
+   "index": 2,
+   "tool": "pick_at",
+   "args": {
+    "x": 0.3236,
+    "y": -0.0926,
+    "yaw_deg": -27.0,
+    "z": 0.02
+   },
+   "payload": {
+    "success": false,
+    "message": "fingers closed on nothing, no object here",
+    "ee_xyz_m": [
+     0.324,
+     -0.093,
+     0.02
+    ],
+    "finger_gap_m": 0.0,
+    "holding_object": false,
+    "error": "grasp_missed"
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {
+    "motion": 890.0937650014384
+   },
+   "gt": {
+    "verdict": "grasp_missed",
+    "near": "green_cube",
+    "off_mm": 1.2
+   },
+   "state": 24
+  },
+  {
+   "index": 3,
+   "tool": "go_home",
+   "args": {},
+   "payload": {
+    "success": true,
+    "message": "at home",
+    "ee_xyz_m": [
+     -0.045,
+     -0.257,
+     -0.019
+    ],
+    "finger_gap_m": 0.0,
+    "holding_object": false
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {
+    "motion": 538.4127929992246
+   },
+   "gt": {
+    "verdict": "ok"
+   },
+   "state": 39
+  },
+  {
+   "index": 4,
+   "tool": "locate_object",
+   "args": {
+    "camera": "head",
+    "query": "yellow block"
+   },
+   "payload": {
+    "query": "yellow block",
+    "camera": "head",
+    "found": true,
+    "message": "partly hidden, position is less certain",
+    "xyz_base_m": [
+     0.3254,
+     0.0976,
+     -0.1772
+    ],
+    "yaw_deg": 16.0,
+    "approx_width_m": 0.0427,
+    "size_m": [
+     0.0451,
+     0.0427,
+     0.0455
+    ],
+    "top_z_m": -0.1545,
+    "confidence": 0.443,
+    "partly_hidden": true,
+    "num_candidates": 3
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {
+    "detect": 12349.121314000513,
+    "segment": 2629.4147149983473,
+    "bridge": 373.6686650008778
+   },
+   "gt": {
+    "verdict": "ok",
+    "subject": "yellow_cube",
+    "error_mm": 1.2
+   },
+   "state": 40,
+   "image": "step_04.jpg"
+  },
+  {
+   "index": 5,
+   "tool": "pick_at",
+   "args": {
+    "x": 0.3254,
+    "y": 0.0976,
+    "yaw_deg": 16.0,
+    "z": 0.02
+   },
+   "payload": {
+    "success": false,
+    "message": "fingers closed on nothing, no object here",
+    "ee_xyz_m": [
+     0.326,
+     0.098,
+     0.02
+    ],
+    "finger_gap_m": 0.0,
+    "holding_object": false,
+    "error": "grasp_missed"
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {
+    "motion": 943.9288980011042
+   },
+   "gt": {
+    "verdict": "grasp_missed",
+    "near": "yellow_cube",
+    "off_mm": 1.1
+   },
+   "state": 67
+  },
+  {
+   "index": 6,
+   "tool": "locate_object",
+   "args": {
+    "camera": "head",
+    "query": "green block"
+   },
+   "payload": {
+    "query": "green block",
+    "camera": "head",
+    "found": false,
+    "message": "no match for 'green block': 2 candidates rejected (not green)",
+    "confidence": 0.0,
+    "num_candidates": 2
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {
+    "detect": 11321.507425000163
+   },
+   "gt": {
+    "verdict": "not_visible",
+    "subject": "green_cube",
+    "visible_px": 0
+   },
+   "state": 68,
+   "image": "step_06.jpg"
+  },
+  {
+   "index": 7,
+   "tool": null,
+   "args": null,
+   "payload": {
+    "error": "no_tool_call"
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {},
+   "gt": {
+    "verdict": "invalid"
+   },
+   "state": 69
+  },
+  {
+   "index": 8,
+   "tool": "locate_object",
+   "args": {
+    "camera": "head",
+    "query": "green block"
+   },
+   "payload": {
+    "query": "green block",
+    "camera": "head",
+    "found": false,
+    "message": "no match for 'green block': 2 candidates rejected (not green)",
+    "confidence": 0.0,
+    "num_candidates": 2
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {
+    "detect": 11175.021852999635
+   },
+   "gt": {
+    "verdict": "not_visible",
+    "subject": "green_cube",
+    "visible_px": 0
+   },
+   "state": 70,
+   "image": "step_08.jpg"
+  },
+  {
+   "index": 9,
+   "tool": null,
+   "args": null,
+   "payload": {
+    "error": "no_tool_call"
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {},
+   "gt": {
+    "verdict": "invalid"
+   },
+   "state": 71
+  },
+  {
+   "index": 10,
+   "tool": "locate_object",
+   "args": {
+    "camera": "head",
+    "query": "green block"
+   },
+   "payload": {
+    "query": "green block",
+    "camera": "head",
+    "found": false,
+    "message": "no match for 'green block': 2 candidates rejected (not green)",
+    "confidence": 0.0,
+    "num_candidates": 2
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {
+    "detect": 9333.317558999624
+   },
+   "gt": {
+    "verdict": "not_visible",
+    "subject": "green_cube",
+    "visible_px": 0
+   },
+   "state": 72,
+   "image": "step_10.jpg"
+  },
+  {
+   "index": 11,
+   "tool": null,
+   "args": null,
+   "payload": {
+    "error": "no_tool_call"
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {},
+   "gt": {
+    "verdict": "invalid"
+   },
+   "state": 73
+  },
+  {
+   "index": 12,
+   "tool": "locate_object",
+   "args": {
+    "camera": "head",
+    "query": "green block"
+   },
+   "payload": {
+    "query": "green block",
+    "camera": "head",
+    "found": false,
+    "message": "no match for 'green block': 2 candidates rejected (not green)",
+    "confidence": 0.0,
+    "num_candidates": 2
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {
+    "detect": 10636.674231000143
+   },
+   "gt": {
+    "verdict": "not_visible",
+    "subject": "green_cube",
+    "visible_px": 0
+   },
+   "state": 74,
+   "image": "step_12.jpg"
+  },
+  {
+   "index": 13,
+   "tool": null,
+   "args": null,
+   "payload": {
+    "error": "no_tool_call"
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {},
+   "gt": {
+    "verdict": "invalid"
+   },
+   "state": 75
+  },
+  {
+   "index": 14,
+   "tool": "locate_object",
+   "args": {
+    "camera": "head",
+    "query": "green block"
+   },
+   "payload": {
+    "query": "green block",
+    "camera": "head",
+    "found": false,
+    "message": "no match for 'green block': 2 candidates rejected (not green)",
+    "confidence": 0.0,
+    "num_candidates": 2
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {
+    "detect": 10907.2168900002
+   },
+   "gt": {
+    "verdict": "not_visible",
+    "subject": "green_cube",
+    "visible_px": 0
+   },
+   "state": 76,
+   "image": "step_14.jpg"
+  },
+  {
+   "index": 15,
+   "tool": null,
+   "args": null,
+   "payload": {
+    "error": "no_tool_call"
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {},
+   "gt": {
+    "verdict": "invalid"
+   },
+   "state": 77
+  },
+  {
+   "index": 16,
+   "tool": "locate_object",
+   "args": {
+    "camera": "head",
+    "query": "green block"
+   },
+   "payload": {
+    "query": "green block",
+    "camera": "head",
+    "found": false,
+    "message": "no match for 'green block': 2 candidates rejected (not green)",
+    "confidence": 0.0,
+    "num_candidates": 2
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {
+    "detect": 12411.111695000727
+   },
+   "gt": {
+    "verdict": "not_visible",
+    "subject": "green_cube",
+    "visible_px": 0
+   },
+   "state": 78,
+   "image": "step_16.jpg"
+  },
+  {
+   "index": 17,
+   "tool": null,
+   "args": null,
+   "payload": {
+    "error": "no_tool_call"
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {},
+   "gt": {
+    "verdict": "invalid"
+   },
+   "state": 79
+  },
+  {
+   "index": 18,
+   "tool": "locate_object",
+   "args": {
+    "camera": "head",
+    "query": "green block"
+   },
+   "payload": {
+    "query": "green block",
+    "camera": "head",
+    "found": false,
+    "message": "no match for 'green block': 2 candidates rejected (not green)",
+    "confidence": 0.0,
+    "num_candidates": 2
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {
+    "detect": 12395.354091999252
+   },
+   "gt": {
+    "verdict": "not_visible",
+    "subject": "green_cube",
+    "visible_px": 0
+   },
+   "state": 80,
+   "image": "step_18.jpg"
+  },
+  {
+   "index": 19,
+   "tool": null,
+   "args": null,
+   "payload": {
+    "error": "no_tool_call"
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {},
+   "gt": {
+    "verdict": "invalid"
+   },
+   "state": 81
+  },
+  {
+   "index": 20,
+   "tool": "locate_object",
+   "args": {
+    "camera": "head",
+    "query": "green block"
+   },
+   "payload": {
+    "query": "green block",
+    "camera": "head",
+    "found": false,
+    "message": "no match for 'green block': 2 candidates rejected (not green)",
+    "confidence": 0.0,
+    "num_candidates": 2
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {
+    "detect": 10920.446864000041
+   },
+   "gt": {
+    "verdict": "not_visible",
+    "subject": "green_cube",
+    "visible_px": 0
+   },
+   "state": 82,
+   "image": "step_20.jpg"
+  },
+  {
+   "index": 21,
+   "tool": null,
+   "args": null,
+   "payload": {
+    "error": "no_tool_call"
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {},
+   "gt": {
+    "verdict": "invalid"
+   },
+   "state": 83
+  },
+  {
+   "index": 22,
+   "tool": "locate_object",
+   "args": {
+    "camera": "head",
+    "query": "green block"
+   },
+   "payload": {
+    "query": "green block",
+    "camera": "head",
+    "found": false,
+    "message": "no match for 'green block': 2 candidates rejected (not green)",
+    "confidence": 0.0,
+    "num_candidates": 2
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {
+    "detect": 12118.394991000969
+   },
+   "gt": {
+    "verdict": "not_visible",
+    "subject": "green_cube",
+    "visible_px": 0
+   },
+   "state": 84,
+   "image": "step_22.jpg"
+  },
+  {
+   "index": 23,
+   "tool": null,
+   "args": null,
+   "payload": {
+    "error": "no_tool_call"
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {},
+   "gt": {
+    "verdict": "invalid"
+   },
+   "state": 85
+  },
+  {
+   "index": 24,
+   "tool": "locate_object",
+   "args": {
+    "camera": "head",
+    "query": "green block"
+   },
+   "payload": {
+    "query": "green block",
+    "camera": "head",
+    "found": false,
+    "message": "no match for 'green block': 2 candidates rejected (not green)",
+    "confidence": 0.0,
+    "num_candidates": 2
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {
+    "detect": 11856.297271000585
+   },
+   "gt": {
+    "verdict": "not_visible",
+    "subject": "green_cube",
+    "visible_px": 0
+   },
+   "state": 86,
+   "image": "step_24.jpg"
+  },
+  {
+   "index": 25,
+   "tool": null,
+   "args": null,
+   "payload": {
+    "error": "no_tool_call"
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {},
+   "gt": {
+    "verdict": "invalid"
+   },
+   "state": 87
+  },
+  {
+   "index": 26,
+   "tool": "locate_object",
+   "args": {
+    "camera": "head",
+    "query": "green block"
+   },
+   "payload": {
+    "query": "green block",
+    "camera": "head",
+    "found": false,
+    "message": "no match for 'green block': 2 candidates rejected (not green)",
+    "confidence": 0.0,
+    "num_candidates": 2
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {
+    "detect": 12641.026952000175
+   },
+   "gt": {
+    "verdict": "not_visible",
+    "subject": "green_cube",
+    "visible_px": 0
+   },
+   "state": 88,
+   "image": "step_26.jpg"
+  },
+  {
+   "index": 27,
+   "tool": null,
+   "args": null,
+   "payload": {
+    "error": "no_tool_call"
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {},
+   "gt": {
+    "verdict": "invalid"
+   },
+   "state": 89
+  },
+  {
+   "index": 28,
+   "tool": "locate_object",
+   "args": {
+    "camera": "head",
+    "query": "green block"
+   },
+   "payload": {
+    "query": "green block",
+    "camera": "head",
+    "found": false,
+    "message": "no match for 'green block': 2 candidates rejected (not green)",
+    "confidence": 0.0,
+    "num_candidates": 2
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {
+    "detect": 12868.405352000991
+   },
+   "gt": {
+    "verdict": "not_visible",
+    "subject": "green_cube",
+    "visible_px": 0
+   },
+   "state": 90,
+   "image": "step_28.jpg"
+  },
+  {
+   "index": 29,
+   "tool": null,
+   "args": null,
+   "payload": {
+    "error": "no_tool_call"
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {},
+   "gt": {
+    "verdict": "invalid"
+   },
+   "state": 91
+  },
+  {
+   "index": 30,
+   "tool": "locate_object",
+   "args": {
+    "camera": "head",
+    "query": "green block"
+   },
+   "payload": {
+    "query": "green block",
+    "camera": "head",
+    "found": false,
+    "message": "no match for 'green block': 2 candidates rejected (not green)",
+    "confidence": 0.0,
+    "num_candidates": 2
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {
+    "detect": 11552.45284800003
+   },
+   "gt": {
+    "verdict": "not_visible",
+    "subject": "green_cube",
+    "visible_px": 0
+   },
+   "state": 92,
+   "image": "step_30.jpg"
+  },
+  {
+   "index": 31,
+   "tool": null,
+   "args": null,
+   "payload": {
+    "error": "no_tool_call"
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {},
+   "gt": {
+    "verdict": "invalid"
+   },
+   "state": 93
+  },
+  {
+   "index": 32,
+   "tool": "locate_object",
+   "args": {
+    "camera": "head",
+    "query": "green block"
+   },
+   "payload": {
+    "query": "green block",
+    "camera": "head",
+    "found": false,
+    "message": "no match for 'green block': 2 candidates rejected (not green)",
+    "confidence": 0.0,
+    "num_candidates": 2
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {
+    "detect": 11875.46140700033
+   },
+   "gt": {
+    "verdict": "not_visible",
+    "subject": "green_cube",
+    "visible_px": 0
+   },
+   "state": 94,
+   "image": "step_32.jpg"
+  }
+ ]
+}

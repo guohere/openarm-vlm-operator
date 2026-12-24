@@ -1,0 +1,241 @@
+{
+ "condition": "closed_loop_head",
+ "task": "counterfactual_sort",
+ "seed": 109,
+ "model": "local:gemma-4-E4B-it-qat-q4_0",
+ "instruction": "Put the red cube on the right into the blue tray.",
+ "success": true,
+ "failure": null,
+ "underlying": null,
+ "ended": "done",
+ "subgoals": {
+  "target_in_tray": true,
+  "other_cube_left_alone": true,
+  "released": true
+ },
+ "claimed_done": true,
+ "tool_calls": 6,
+ "latency_ms": {
+  "vlm": {
+   "n": 6,
+   "total": 131897.0
+  },
+  "detect": {
+   "n": 2,
+   "total": 25333.7
+  },
+  "segment": {
+   "n": 2,
+   "total": 3969.3
+  },
+  "bridge": {
+   "n": 2,
+   "total": 808.7
+  },
+  "motion": {
+   "n": 3,
+   "total": 2878.3
+  }
+ },
+ "wall_s": 167.3,
+ "robot_s": 14.5,
+ "prompt_tokens": 2822,
+ "completion_tokens": 365,
+ "table_contact_steps": 0,
+ "steps": [
+  {
+   "index": 0,
+   "tool": "locate_object",
+   "args": {
+    "camera": "head",
+    "query": "red cube on the right"
+   },
+   "payload": {
+    "query": "red cube on the right",
+    "camera": "head",
+    "found": true,
+    "message": "partly hidden, position is less certain",
+    "xyz_base_m": [
+     0.2011,
+     0.005,
+     -0.1776
+    ],
+    "yaw_deg": -9.0,
+    "approx_width_m": 0.0431,
+    "size_m": [
+     0.043,
+     0.0431,
+     0.0447
+    ],
+    "top_z_m": -0.1553,
+    "confidence": 0.46,
+    "partly_hidden": true,
+    "num_candidates": 2
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {
+    "detect": 13432.40109099861,
+    "segment": 2458.9298410028277,
+    "bridge": 400.56040700073936
+   },
+   "gt": {
+    "verdict": "ok",
+    "subject": "red_cube_2",
+    "error_mm": 0.8
+   },
+   "state": 1,
+   "image": "step_00.jpg"
+  },
+  {
+   "index": 1,
+   "tool": "locate_object",
+   "args": {
+    "camera": "head",
+    "query": "blue tray"
+   },
+   "payload": {
+    "query": "blue tray",
+    "camera": "head",
+    "found": true,
+    "message": "partly hidden, position is less certain",
+    "xyz_base_m": [
+     0.2684,
+     0.1896,
+     -0.1977
+    ],
+    "yaw_deg": 0.0,
+    "approx_width_m": 0.1156,
+    "size_m": [
+     0.1162,
+     0.1156,
+     0.0045
+    ],
+    "top_z_m": -0.1955,
+    "confidence": 0.583,
+    "partly_hidden": true,
+    "num_candidates": 2
+   },
+   "text": "The location of the red cube on the right is:\nxyz_base_m: [0.2011, 0.005, -0.1776]\nyaw_deg: -9.0\n\nNow I will locate the blue tray.\n",
+   "blind": false,
+   "timings_ms": {
+    "detect": 11901.26684400093,
+    "segment": 1510.4046029991878,
+    "bridge": 408.1747420023021
+   },
+   "gt": {
+    "verdict": "ok",
+    "subject": "blue_tray",
+    "error_mm": 2.8
+   },
+   "state": 2,
+   "image": "step_01.jpg"
+  },
+  {
+   "index": 2,
+   "tool": "pick_at",
+   "args": {
+    "x": 0.2011,
+    "y": 0.005,
+    "yaw_deg": -9.0,
+    "z": -0.1553
+   },
+   "payload": {
+    "success": true,
+    "message": "object grasped and lifted",
+    "ee_xyz_m": [
+     0.201,
+     0.005,
+     -0.02
+    ],
+    "finger_gap_m": 0.045,
+    "holding_object": true
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {
+    "motion": 1353.482366001117
+   },
+   "gt": {
+    "verdict": "ok",
+    "near": "red_cube_2",
+    "off_mm": 1.2
+   },
+   "state": 34
+  },
+  {
+   "index": 3,
+   "tool": "go_home",
+   "args": {},
+   "payload": {
+    "success": true,
+    "message": "at home",
+    "ee_xyz_m": [
+     -0.045,
+     -0.257,
+     -0.019
+    ],
+    "finger_gap_m": 0.0451,
+    "holding_object": true
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {
+    "motion": 494.5665490013198
+   },
+   "gt": {
+    "verdict": "ok"
+   },
+   "state": 48
+  },
+  {
+   "index": 4,
+   "tool": "place_at",
+   "args": {
+    "x": 0.2684,
+    "y": 0.1896,
+    "yaw_deg": 0.0,
+    "z": 0.003
+   },
+   "payload": {
+    "success": true,
+    "message": "object released",
+    "ee_xyz_m": [
+     0.268,
+     0.19,
+     0.003
+    ],
+    "finger_gap_m": 0.0863,
+    "holding_object": false
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {
+    "motion": 1030.2801029974944
+   },
+   "gt": {
+    "verdict": "ok",
+    "near": "red_cube_2",
+    "off_mm": 1.3
+   },
+   "state": 72
+  },
+  {
+   "index": 5,
+   "tool": "done",
+   "args": {
+    "summary": "The red cube on the right was successfully placed into the blue tray."
+   },
+   "payload": {
+    "done": true
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {},
+   "gt": {
+    "verdict": "ok"
+   },
+   "state": 73
+  }
+ ]
+}

@@ -1,0 +1,734 @@
+{
+ "condition": "closed_loop_head",
+ "task": "occluded_retrieval",
+ "seed": 100,
+ "model": "local:gemma-4-E4B-it-qat-q4_0",
+ "instruction": "Pick up the small blue block hidden behind the tall box.",
+ "success": false,
+ "failure": "max_steps",
+ "underlying": "perception_error",
+ "ended": "max_steps",
+ "subgoals": {
+  "target_held": false
+ },
+ "claimed_done": false,
+ "tool_calls": 20,
+ "latency_ms": {
+  "vlm": {
+   "n": 20,
+   "total": 333476.8
+  },
+  "detect": {
+   "n": 7,
+   "total": 88221.6
+  },
+  "segment": {
+   "n": 7,
+   "total": 17734.5
+  },
+  "bridge": {
+   "n": 7,
+   "total": 3420.0
+  },
+  "motion": {
+   "n": 13,
+   "total": 19324.9
+  }
+ },
+ "wall_s": 470.5,
+ "robot_s": 81.1,
+ "prompt_tokens": 6741,
+ "completion_tokens": 522,
+ "table_contact_steps": 0,
+ "steps": [
+  {
+   "index": 0,
+   "tool": "locate_object",
+   "args": {
+    "camera": "head",
+    "query": "small blue block"
+   },
+   "payload": {
+    "query": "small blue block",
+    "camera": "head",
+    "found": true,
+    "message": "partly hidden, position is less certain",
+    "xyz_base_m": [
+     0.2681,
+     0.1891,
+     -0.1979
+    ],
+    "yaw_deg": -1.0,
+    "approx_width_m": 0.1158,
+    "size_m": [
+     0.1138,
+     0.1158,
+     0.0042
+    ],
+    "top_z_m": -0.1958,
+    "confidence": 0.664,
+    "partly_hidden": true,
+    "num_candidates": 3
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {
+    "detect": 12729.398952000338,
+    "segment": 2710.3013819996704,
+    "bridge": 600.5013220001274
+   },
+   "gt": {
+    "verdict": "wrong_object",
+    "subject": "blue_block",
+    "error_mm": 242.4
+   },
+   "state": 1,
+   "image": "step_00.jpg"
+  },
+  {
+   "index": 1,
+   "tool": "pick_at",
+   "args": {
+    "x": 0.2681,
+    "y": 0.1891,
+    "yaw_deg": -1.0,
+    "z": -0.1979
+   },
+   "payload": {
+    "success": false,
+    "message": "fingers closed on nothing, no object here (target clamped to (0.268, 0.189, -0.191))",
+    "ee_xyz_m": [
+     0.268,
+     0.189,
+     -0.02
+    ],
+    "finger_gap_m": 0.0,
+    "holding_object": false,
+    "error": "grasp_missed"
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {
+    "motion": 1693.7480490005328
+   },
+   "gt": {
+    "verdict": "grasp_missed",
+    "near": "tall_box",
+    "off_mm": 218.2
+   },
+   "state": 42
+  },
+  {
+   "index": 2,
+   "tool": "go_home",
+   "args": {},
+   "payload": {
+    "success": true,
+    "message": "at home",
+    "ee_xyz_m": [
+     -0.045,
+     -0.257,
+     -0.019
+    ],
+    "finger_gap_m": 0.0,
+    "holding_object": false
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {
+    "motion": 618.7332650006283
+   },
+   "gt": {
+    "verdict": "ok"
+   },
+   "state": 59
+  },
+  {
+   "index": 3,
+   "tool": "locate_object",
+   "args": {
+    "camera": "head",
+    "query": "small blue block"
+   },
+   "payload": {
+    "query": "small blue block",
+    "camera": "head",
+    "found": true,
+    "message": "partly hidden, position is less certain",
+    "xyz_base_m": [
+     0.2684,
+     0.189,
+     -0.1978
+    ],
+    "yaw_deg": 0.0,
+    "approx_width_m": 0.1157,
+    "size_m": [
+     0.1168,
+     0.1157,
+     0.0043
+    ],
+    "top_z_m": -0.1957,
+    "confidence": 0.659,
+    "partly_hidden": true,
+    "num_candidates": 3
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {
+    "detect": 13529.945092000162,
+    "segment": 2655.2689090003696,
+    "bridge": 517.2021970001879
+   },
+   "gt": {
+    "verdict": "wrong_object",
+    "subject": "blue_block",
+    "error_mm": 242.2
+   },
+   "state": 60,
+   "image": "step_03.jpg"
+  },
+  {
+   "index": 4,
+   "tool": "pick_at",
+   "args": {
+    "x": 0.2684,
+    "y": 0.189,
+    "yaw_deg": 0.0,
+    "z": -0.1978
+   },
+   "payload": {
+    "success": false,
+    "message": "fingers closed on nothing, no object here (target clamped to (0.268, 0.189, -0.191))",
+    "ee_xyz_m": [
+     0.269,
+     0.189,
+     -0.02
+    ],
+    "finger_gap_m": 0.0,
+    "holding_object": false,
+    "error": "grasp_missed"
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {
+    "motion": 2457.6346819994797
+   },
+   "gt": {
+    "verdict": "grasp_missed",
+    "near": "tall_box",
+    "off_mm": 218.0
+   },
+   "state": 105
+  },
+  {
+   "index": 5,
+   "tool": "go_home",
+   "args": {},
+   "payload": {
+    "success": true,
+    "message": "at home",
+    "ee_xyz_m": [
+     -0.045,
+     -0.257,
+     -0.019
+    ],
+    "finger_gap_m": 0.0,
+    "holding_object": false
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {
+    "motion": 706.9575169998643
+   },
+   "gt": {
+    "verdict": "ok"
+   },
+   "state": 122
+  },
+  {
+   "index": 6,
+   "tool": "locate_object",
+   "args": {
+    "camera": "head",
+    "query": "small blue block"
+   },
+   "payload": {
+    "query": "small blue block",
+    "camera": "head",
+    "found": true,
+    "message": "partly hidden, position is less certain",
+    "xyz_base_m": [
+     0.2685,
+     0.1891,
+     -0.1979
+    ],
+    "yaw_deg": 1.0,
+    "approx_width_m": 0.1149,
+    "size_m": [
+     0.1163,
+     0.1149,
+     0.0043
+    ],
+    "top_z_m": -0.1957,
+    "confidence": 0.658,
+    "partly_hidden": true,
+    "num_candidates": 3
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {
+    "detect": 12707.569386000614,
+    "segment": 2601.035574999514,
+    "bridge": 476.88904000006005
+   },
+   "gt": {
+    "verdict": "wrong_object",
+    "subject": "blue_block",
+    "error_mm": 242.2
+   },
+   "state": 123,
+   "image": "step_06.jpg"
+  },
+  {
+   "index": 7,
+   "tool": "pick_at",
+   "args": {
+    "x": 0.2685,
+    "y": 0.1891,
+    "yaw_deg": 1.0,
+    "z": -0.1979
+   },
+   "payload": {
+    "success": false,
+    "message": "fingers closed on nothing, no object here (target clamped to (0.269, 0.189, -0.191))",
+    "ee_xyz_m": [
+     0.269,
+     0.189,
+     -0.02
+    ],
+    "finger_gap_m": 0.0,
+    "holding_object": false,
+    "error": "grasp_missed"
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {
+    "motion": 3092.1254309996584
+   },
+   "gt": {
+    "verdict": "grasp_missed",
+    "near": "tall_box",
+    "off_mm": 218.1
+   },
+   "state": 168
+  },
+  {
+   "index": 8,
+   "tool": "go_home",
+   "args": {},
+   "payload": {
+    "success": true,
+    "message": "at home",
+    "ee_xyz_m": [
+     -0.045,
+     -0.257,
+     -0.019
+    ],
+    "finger_gap_m": 0.0,
+    "holding_object": false
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {
+    "motion": 814.5461169997361
+   },
+   "gt": {
+    "verdict": "ok"
+   },
+   "state": 184
+  },
+  {
+   "index": 9,
+   "tool": "locate_object",
+   "args": {
+    "camera": "head",
+    "query": "small blue block"
+   },
+   "payload": {
+    "query": "small blue block",
+    "camera": "head",
+    "found": true,
+    "message": "partly hidden, position is less certain",
+    "xyz_base_m": [
+     0.2685,
+     0.1894,
+     -0.1978
+    ],
+    "yaw_deg": 0.0,
+    "approx_width_m": 0.1148,
+    "size_m": [
+     0.1166,
+     0.1148,
+     0.0043
+    ],
+    "top_z_m": -0.1957,
+    "confidence": 0.654,
+    "partly_hidden": true,
+    "num_candidates": 3
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {
+    "detect": 13377.695010000025,
+    "segment": 2619.3195900004866,
+    "bridge": 508.06487499994546
+   },
+   "gt": {
+    "verdict": "wrong_object",
+    "subject": "blue_block",
+    "error_mm": 242.5
+   },
+   "state": 185,
+   "image": "step_09.jpg"
+  },
+  {
+   "index": 10,
+   "tool": "pick_at",
+   "args": {
+    "x": 0.2685,
+    "y": 0.1894,
+    "yaw_deg": 0.0,
+    "z": -0.1978
+   },
+   "payload": {
+    "success": false,
+    "message": "fingers closed on nothing, no object here (target clamped to (0.269, 0.189, -0.191))",
+    "ee_xyz_m": [
+     0.269,
+     0.19,
+     -0.02
+    ],
+    "finger_gap_m": 0.0,
+    "holding_object": false,
+    "error": "grasp_missed"
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {
+    "motion": 2548.616146999848
+   },
+   "gt": {
+    "verdict": "grasp_missed",
+    "near": "tall_box",
+    "off_mm": 218.4
+   },
+   "state": 231
+  },
+  {
+   "index": 11,
+   "tool": "go_home",
+   "args": {},
+   "payload": {
+    "success": true,
+    "message": "at home",
+    "ee_xyz_m": [
+     -0.045,
+     -0.257,
+     -0.019
+    ],
+    "finger_gap_m": 0.0,
+    "holding_object": false
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {
+    "motion": 625.694456999554
+   },
+   "gt": {
+    "verdict": "ok"
+   },
+   "state": 247
+  },
+  {
+   "index": 12,
+   "tool": "locate_object",
+   "args": {
+    "camera": "head",
+    "query": "small blue block"
+   },
+   "payload": {
+    "query": "small blue block",
+    "camera": "head",
+    "found": true,
+    "message": "partly hidden, position is less certain",
+    "xyz_base_m": [
+     0.2685,
+     0.1892,
+     -0.1979
+    ],
+    "yaw_deg": 0.0,
+    "approx_width_m": 0.1144,
+    "size_m": [
+     0.1166,
+     0.1144,
+     0.0042
+    ],
+    "top_z_m": -0.1958,
+    "confidence": 0.659,
+    "partly_hidden": true,
+    "num_candidates": 3
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {
+    "detect": 13227.47415699996,
+    "segment": 2642.4011150002116,
+    "bridge": 453.00509200023953
+   },
+   "gt": {
+    "verdict": "wrong_object",
+    "subject": "blue_block",
+    "error_mm": 242.3
+   },
+   "state": 248,
+   "image": "step_12.jpg"
+  },
+  {
+   "index": 13,
+   "tool": "pick_at",
+   "args": {
+    "x": 0.2685,
+    "y": 0.1892,
+    "yaw_deg": 0.0,
+    "z": -0.1979
+   },
+   "payload": {
+    "success": false,
+    "message": "fingers closed on nothing, no object here (target clamped to (0.269, 0.189, -0.191))",
+    "ee_xyz_m": [
+     0.269,
+     0.189,
+     -0.02
+    ],
+    "finger_gap_m": 0.0,
+    "holding_object": false,
+    "error": "grasp_missed"
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {
+    "motion": 1776.1734169998817
+   },
+   "gt": {
+    "verdict": "grasp_missed",
+    "near": "tall_box",
+    "off_mm": 218.2
+   },
+   "state": 294
+  },
+  {
+   "index": 14,
+   "tool": "go_home",
+   "args": {},
+   "payload": {
+    "success": true,
+    "message": "at home",
+    "ee_xyz_m": [
+     -0.045,
+     -0.257,
+     -0.019
+    ],
+    "finger_gap_m": 0.0,
+    "holding_object": false
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {
+    "motion": 570.6903729997066
+   },
+   "gt": {
+    "verdict": "ok"
+   },
+   "state": 310
+  },
+  {
+   "index": 15,
+   "tool": "locate_object",
+   "args": {
+    "camera": "head",
+    "query": "small blue block"
+   },
+   "payload": {
+    "query": "small blue block",
+    "camera": "head",
+    "found": true,
+    "message": "partly hidden, position is less certain",
+    "xyz_base_m": [
+     0.2679,
+     0.1887,
+     -0.1977
+    ],
+    "yaw_deg": -1.0,
+    "approx_width_m": 0.1151,
+    "size_m": [
+     0.1152,
+     0.1151,
+     0.0046
+    ],
+    "top_z_m": -0.1954,
+    "confidence": 0.659,
+    "partly_hidden": true,
+    "num_candidates": 3
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {
+    "detect": 12410.815670000375,
+    "segment": 2543.184307000047,
+    "bridge": 420.73843399975885
+   },
+   "gt": {
+    "verdict": "wrong_object",
+    "subject": "blue_block",
+    "error_mm": 242.1
+   },
+   "state": 311,
+   "image": "step_15.jpg"
+  },
+  {
+   "index": 16,
+   "tool": "pick_at",
+   "args": {
+    "x": 0.2679,
+    "y": 0.1887,
+    "yaw_deg": -1.0,
+    "z": -0.1977
+   },
+   "payload": {
+    "success": false,
+    "message": "fingers closed on nothing, no object here (target clamped to (0.268, 0.189, -0.191))",
+    "ee_xyz_m": [
+     0.268,
+     0.189,
+     -0.02
+    ],
+    "finger_gap_m": 0.0,
+    "holding_object": false,
+    "error": "grasp_missed"
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {
+    "motion": 2006.6845450000983
+   },
+   "gt": {
+    "verdict": "grasp_missed",
+    "near": "tall_box",
+    "off_mm": 217.8
+   },
+   "state": 357
+  },
+  {
+   "index": 17,
+   "tool": "go_home",
+   "args": {},
+   "payload": {
+    "success": true,
+    "message": "at home",
+    "ee_xyz_m": [
+     -0.045,
+     -0.257,
+     -0.019
+    ],
+    "finger_gap_m": 0.0,
+    "holding_object": false
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {
+    "motion": 592.5586369994562
+   },
+   "gt": {
+    "verdict": "ok"
+   },
+   "state": 373
+  },
+  {
+   "index": 18,
+   "tool": "locate_object",
+   "args": {
+    "camera": "head",
+    "query": "small blue block"
+   },
+   "payload": {
+    "query": "small blue block",
+    "camera": "head",
+    "found": true,
+    "message": "partly hidden, position is less certain",
+    "xyz_base_m": [
+     0.2677,
+     0.1892,
+     -0.1978
+    ],
+    "yaw_deg": -1.0,
+    "approx_width_m": 0.1151,
+    "size_m": [
+     0.1156,
+     0.1151,
+     0.0044
+    ],
+    "top_z_m": -0.1956,
+    "confidence": 0.66,
+    "partly_hidden": true,
+    "num_candidates": 3
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {
+    "detect": 10238.72269200001,
+    "segment": 1962.974941999164,
+    "bridge": 443.597819000388
+   },
+   "gt": {
+    "verdict": "wrong_object",
+    "subject": "blue_block",
+    "error_mm": 242.6
+   },
+   "state": 374,
+   "image": "step_18.jpg"
+  },
+  {
+   "index": 19,
+   "tool": "pick_at",
+   "args": {
+    "x": 0.2677,
+    "y": 0.1892,
+    "yaw_deg": -1.0,
+    "z": -0.1978
+   },
+   "payload": {
+    "success": false,
+    "message": "fingers closed on nothing, no object here (target clamped to (0.268, 0.189, -0.191))",
+    "ee_xyz_m": [
+     0.268,
+     0.189,
+     -0.02
+    ],
+    "finger_gap_m": 0.0,
+    "holding_object": false,
+    "error": "grasp_missed"
+   },
+   "text": "",
+   "blind": false,
+   "timings_ms": {
+    "motion": 1820.6919009999183
+   },
+   "gt": {
+    "verdict": "grasp_missed",
+    "near": "tall_box",
+    "off_mm": 218.3
+   },
+   "state": 420
+  }
+ ]
+}
